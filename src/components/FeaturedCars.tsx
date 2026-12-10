@@ -4,7 +4,15 @@ import { buildWhatsAppUrl, type Car, type VehicleBodyType } from '../lib/vehicle
 import CarCard from './CarCard';
 import type { SearchCriteria } from './SearchCard';
 
-export type InventoryChipFilter = 'All' | 'Used' | 'Imported' | 'Under $10k';
+export type InventoryChipFilter =
+  | 'All'
+  | 'Used'
+  | 'Imported'
+  | 'Japan'
+  | 'UK'
+  | 'Thailand'
+  | 'South Africa'
+  | 'Under $10k';
 
 interface FeaturedCarsProps {
   cars: Car[];
@@ -21,7 +29,16 @@ interface FeaturedCarsProps {
   onOpenImportRequest: () => void;
 }
 
-const CHIPS: InventoryChipFilter[] = ['All', 'Used', 'Imported', 'Under $10k'];
+const CHIPS: InventoryChipFilter[] = [
+  'All',
+  'Used',
+  'Imported',
+  'Japan',
+  'UK',
+  'Thailand',
+  'South Africa',
+  'Under $10k',
+];
 
 export default function FeaturedCars({
   cars,
@@ -48,7 +65,7 @@ export default function FeaturedCars({
   );
 
   const whatsappHref = buildWhatsAppUrl(
-    "Hello BulawayoCars.com, I'd like to ask what vehicles are currently available.",
+    "Hi BulawayoCarSales, I'd like to ask what vehicles are currently available.",
     clientWhatsapp
   );
 

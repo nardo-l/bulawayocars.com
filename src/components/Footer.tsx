@@ -1,34 +1,30 @@
-import { useEffect, useState } from 'react';
-import { MapPin, MessageCircle, Phone } from 'lucide-react';
+import { ExternalLink, MapPin, MessageCircle, Phone } from 'lucide-react';
+import { SITE_CONFIG } from '../lib/site-config';
 import { buildWhatsAppUrl } from '../lib/vehicles';
 
 interface FooterProps {
+  clientName?: string;
+  clientWhatsapp?: string;
   onOpenSellQuote: () => void;
   onOpenImportRequest: () => void;
 }
 
-export default function Footer({ onOpenSellQuote, onOpenImportRequest }: FooterProps) {
-  const [clientCheck, setClientCheck] = useState<{ name: string; whatsapp: string } | null>(null);
-
-  useEffect(() => {
-    let active = true;
-    fetch('/api/client-check')
-      .then((res) => (res.ok ? res.json() : null))
-      .then((payload) => {
-        if (active && payload?.client) {
-          setClientCheck(payload.client);
-        }
-      })
-      .catch(() => {
-        // Keep silent if endpoint unavailable during static preview
-      });
-    return () => {
-      active = false;
-    };
-  }, []);
+export default function Footer({
+  clientName,
+  clientWhatsapp,
+  onOpenSellQuote,
+  onOpenImportRequest,
+}: FooterProps) {
+  const activeName = clientName || SITE_CONFIG.name;
+  const activeWhatsapp = clientWhatsapp || SITE_CONFIG.whatsappNumber;
+  const displayPhone =
+    activeWhatsapp === SITE_CONFIG.whatsappNumber
+      ? SITE_CONFIG.phoneDisplay
+      : activeWhatsapp;
 
   const whatsappHref = buildWhatsAppUrl(
-    "Hello BulawayoCars.com, I'd like to speak with Vee's Automotive Services."
+    `Hi ${activeName}, I'd like to enquire about your vehicles and services.`,
+    activeWhatsapp
   );
 
   return (
@@ -38,12 +34,12 @@ export default function Footer({ onOpenSellQuote, onOpenImportRequest }: FooterP
           <div className="lg:pr-6">
             <a
               href="#home"
-              className="inline-block text-xl font-extrabold tracking-tight text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3B5BFF] rounded"
+              className="inline-block text-lg font-extrabold uppercase tracking-[0.14em] text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3B5BFF] rounded"
             >
-              BulawayoCars
+              {SITE_CONFIG.wordmark}
             </a>
             <p className="mt-3 text-sm leading-relaxed tracking-wide text-slate-400">
-              BulawayoCars.com operates as Vee&apos;s Automotive Services in Bulawayo, Zimbabwe—delivering inspected local cars, direct UK, Japan &amp; South Africa imports, and transparent commission sales.
+              {SITE_CONFIG.tagline}
             </p>
           </div>
 
@@ -90,7 +86,7 @@ export default function Footer({ onOpenSellQuote, onOpenImportRequest }: FooterP
             <h3 className="text-sm font-bold tracking-wide text-white">Services</h3>
             <ul className="mt-4 space-y-2.5 text-sm text-slate-400">
               <li>Local &amp; Used Car Sales</li>
-              <li>UK, Japan &amp; SA Vehicle Imports</li>
+              <li>Japan, UK, Thailand &amp; SA Imports</li>
               <li>Commission-Based Vehicle Sales</li>
               <li>Direct Seller Vehicle Purchases</li>
             </ul>
@@ -102,10 +98,10 @@ export default function Footer({ onOpenSellQuote, onOpenImportRequest }: FooterP
               <li className="flex items-center gap-2.5 text-slate-300">
                 <Phone className="h-4 w-4 shrink-0 text-[#6C84FF]" aria-hidden="true" />
                 <a
-                  href="tel:+263713056220"
+                  href={SITE_CONFIG.phoneHref}
                   className="tabular-nums transition-colors hover:text-white"
                 >
-                  0713 056 220
+                  {displayPhone}
                 </a>
               </li>
               <li className="flex items-center gap-2.5 text-slate-300">
@@ -116,16 +112,27 @@ export default function Footer({ onOpenSellQuote, onOpenImportRequest }: FooterP
                   rel="noopener noreferrer"
                   className="transition-colors hover:text-white"
                 >
-                  WhatsApp: 0713056220
+                  WhatsApp: {displayPhone}
                 </a>
               </li>
-              <li className="flex items-center gap-2.5 text-slate-400">
-                <MapPin className="h-4 w-4 shrink-0 text-[#6C84FF]" aria-hidden="true" />
-                <span>Bulawayo, Zimbabwe</span>
+              <li className="flex items-start gap-2.5 text-slate-400">
+                <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[#6C84FF]" aria-hidden="true" />
+                <span>{SITE_CONFIG.address}</span>
+              </li>
+              <li>
+                <a
+                  href={SITE_CONFIG.showroomMapsUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 text-sm font-medium text-[#6C84FF] transition-colors hover:text-white"
+                >
+                  <span>Visit Our Showroom</span>
+                  <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
+                </a>
               </li>
               <li className="pt-1">
                 <a
-                  href="https://www.tiktok.com/@bulawayocars.com"
+                  href={SITE_CONFIG.tiktokUrl}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-2 text-sm font-semibold text-white transition-colors hover:text-[#6C84FF]"
@@ -133,7 +140,7 @@ export default function Footer({ onOpenSellQuote, onOpenImportRequest }: FooterP
                   <svg viewBox="0 0 24 24" className="h-4 w-4 fill-current" aria-hidden="true">
                     <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z" />
                   </svg>
-                  <span>TikTok @bulawayocars.com</span>
+                  <span>TikTok {SITE_CONFIG.tiktokHandle}</span>
                 </a>
               </li>
             </ul>
@@ -142,13 +149,9 @@ export default function Footer({ onOpenSellQuote, onOpenImportRequest }: FooterP
 
         <div className="mt-12 flex flex-col items-start justify-between gap-4 border-t border-slate-800/90 pt-8 text-xs text-slate-500 sm:flex-row sm:items-center">
           <p>
-            &copy; {new Date().getFullYear()} BulawayoCars.com · Operating as Vee&apos;s Automotive Services. All rights reserved.
+            &copy; {new Date().getFullYear()} {activeName}. All rights reserved.
           </p>
-          <p>
-            {clientCheck
-              ? `${clientCheck.name} · ${clientCheck.whatsapp}`
-              : 'Bulawayo, Zimbabwe'}
-          </p>
+          <p>{SITE_CONFIG.shortAddress}</p>
         </div>
       </div>
     </footer>

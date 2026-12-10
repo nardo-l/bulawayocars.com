@@ -62,6 +62,22 @@ function mapVehicleRow(row: Record<string, unknown>): Car {
   };
 }
 
+async function fetchClientBySlug(slug: string): Promise<ClientCheckResult | null> {
+  if (!supabase) return null;
+  const { data, error } = await supabase
+    .from('clients')
+    .select('id, name, whatsapp')
+    .eq('slug', slug)
+    .maybeSingle();
+
+  if (error || !data) return null;
+  return {
+    id: String(data.id ?? ''),
+    name: String(data.name ?? ''),
+    whatsapp: String(data.whatsapp ?? ''),
+  };
+}
+
 export async function getBulawayoClient(): Promise<{
   client: ClientCheckResult | null;
   error: string | null;
@@ -70,28 +86,12 @@ export async function getBulawayoClient(): Promise<{
     return { client: null, error: 'Supabase environment variables are not configured.' };
   }
 
-  const { data, error } = await supabase
-    .from('clients')
-    .select('id, name, whatsapp')
-    .eq('slug', 'bulawayocars')
-    .maybeSingle();
-
-  if (error) {
-    return { client: null, error: 'Unable to fetch client record.' };
+  const primary = await fetchClientBySlug('bulawayocarsales');
+  if (primary) {
+    return { client: primary, error: null };
   }
 
-  if (!data) {
-    return { client: null, error: 'Client record not found.' };
-  }
-
-  return {
-    client: {
-      id: String(data.id ?? ''),
-      name: String(data.name ?? ''),
-      whatsapp: String(data.whatsapp ?? ''),
-    },
-    error: null,
-  };
+  return { client: null, error: 'Client record not found for bulawayocarsales.' };
 }
 
 export async function getDealershipVehicles(): Promise<{
@@ -102,9 +102,12 @@ export async function getDealershipVehicles(): Promise<{
     return { vehicles: [], error: 'Supabase environment variables are not configured.' };
   }
 
-  const { client, error: clientError } = await getBulawayoClient();
-  if (clientError || !client?.id) {
-    return { vehicles: [], error: clientError ?? 'Client record not found.' };
+  const client =
+    (await fetchClientBySlug('bulawayocarsales')) ??
+    (await fetchClientBySlug('bulawayocars'));
+
+  if (!client?.id) {
+    return { vehicles: [], error: 'Client record not found.' };
   }
 
   const { data, error } = await supabase
@@ -172,7 +175,7 @@ async function startServer() {
   }
 
   app.listen(port, '0.0.0.0', () => {
-    console.log(`BulawayoCars server running on http://0.0.0.0:${port}`);
+    console.log(`BulawayoCarSales server running on http://0.0.0.0:${port}`);
   });
 }
 

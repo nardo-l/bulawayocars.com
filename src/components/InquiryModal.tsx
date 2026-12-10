@@ -1,5 +1,6 @@
 import { useEffect, useState, type FormEvent } from 'react';
 import { CheckCircle2, MessageCircle, X } from 'lucide-react';
+import { SITE_CONFIG } from '../lib/site-config';
 import { buildWhatsAppUrl, type Car } from '../lib/vehicles';
 
 export type InquiryMode = 'sell' | 'import' | 'test-drive' | null;
@@ -7,14 +8,20 @@ export type InquiryMode = 'sell' | 'import' | 'test-drive' | null;
 interface InquiryModalProps {
   mode: InquiryMode;
   vehicles: Car[];
+  clientWhatsapp?: string;
   onClose: () => void;
 }
 
-export default function InquiryModal({ mode, vehicles, onClose }: InquiryModalProps) {
+export default function InquiryModal({
+  mode,
+  vehicles,
+  clientWhatsapp,
+  onClose,
+}: InquiryModalProps) {
   const [name, setName] = useState('');
   const [phone, setPhone] = useState('');
   const [vehicleDetails, setVehicleDetails] = useState('');
-  const [sourceOrSaleType, setSourceOrSaleType] = useState('Japan');
+  const [sourceOrSaleType, setSourceOrSaleType] = useState<string>(SITE_CONFIG.importOrigins[0]);
   const [submitted, setSubmitted] = useState(false);
   const [error, setError] = useState('');
 
@@ -23,7 +30,7 @@ export default function InquiryModal({ mode, vehicles, onClose }: InquiryModalPr
     setError('');
     setVehicleDetails('');
     if (mode === 'import') {
-      setSourceOrSaleType('Japan');
+      setSourceOrSaleType(SITE_CONFIG.importOrigins[0]);
     } else if (mode === 'sell') {
       setSourceOrSaleType('Direct Cash Sale');
     } else if (mode === 'test-drive') {
@@ -59,10 +66,11 @@ export default function InquiryModal({ mode, vehicles, onClose }: InquiryModalPr
 
   const whatsappHref = buildWhatsAppUrl(
     isImport
-      ? `Hello BulawayoCars.com, my name is ${name || 'a customer'} (${phone}). I'd like an import quote from ${sourceOrSaleType} for: ${vehicleDetails}.`
+      ? `Hi ${SITE_CONFIG.name}, my name is ${name || 'a customer'} (${phone}). I'd like an import quote from ${sourceOrSaleType} for: ${vehicleDetails}.`
       : isTestDrive
-        ? `Hello BulawayoCars.com, my name is ${name || 'a customer'} (${phone}). I'd like to book a test drive for ${sourceOrSaleType}. Preferred time: ${vehicleDetails}.`
-        : `Hello BulawayoCars.com, my name is ${name || 'a seller'} (${phone}). I'd like a ${sourceOrSaleType} valuation for: ${vehicleDetails}.`
+        ? `Hi ${SITE_CONFIG.name}, my name is ${name || 'a customer'} (${phone}). I'd like to book a test drive for ${sourceOrSaleType}. Preferred time: ${vehicleDetails}.`
+        : `Hi ${SITE_CONFIG.name}, my name is ${name || 'a seller'} (${phone}). I'd like a ${sourceOrSaleType} valuation for: ${vehicleDetails}.`,
+    clientWhatsapp
   );
 
   const title = isImport
@@ -72,9 +80,9 @@ export default function InquiryModal({ mode, vehicles, onClose }: InquiryModalPr
       : 'Get a Quote for Your Car';
 
   const subtitle = isImport
-    ? 'Tell us what you are looking for from the UK, Japan, or South Africa and Vee’s team will prepare an itemized USD quote.'
+    ? `Tell us what you are looking for from Japan, UK, Thailand, or South Africa and our ${SITE_CONFIG.name} team will prepare an itemized USD quote.`
     : isTestDrive
-      ? 'Pick the vehicle you would like to test drive and tell us your preferred day and time.'
+      ? `Pick the vehicle you would like to test drive at ${SITE_CONFIG.shortAddress} and tell us your preferred day and time.`
       : 'Share your vehicle details for a fast direct offer or commission sale valuation in Bulawayo.';
 
   return (
@@ -152,11 +160,11 @@ export default function InquiryModal({ mode, vehicles, onClose }: InquiryModalPr
                   className="mt-1.5 h-11 w-full rounded-xl border border-slate-200 bg-white px-3.5 text-sm text-slate-900 focus:border-[#4361EE] focus:outline-none focus:ring-2 focus:ring-[#4361EE]/20"
                 >
                   {isImport ? (
-                    <>
-                      <option value="Japan">Japan</option>
-                      <option value="United Kingdom">United Kingdom</option>
-                      <option value="South Africa">South Africa</option>
-                    </>
+                    SITE_CONFIG.importOrigins.map((origin) => (
+                      <option key={origin} value={origin}>
+                        {origin}
+                      </option>
+                    ))
                   ) : isTestDrive ? (
                     vehicles.length > 0 ? (
                       vehicles.map((car) => (
@@ -171,7 +179,9 @@ export default function InquiryModal({ mode, vehicles, onClose }: InquiryModalPr
                     )
                   ) : (
                     <>
-                      <option value="Direct Cash Sale">Direct Cash Sale to BulawayoCars</option>
+                      <option value="Direct Cash Sale">
+                        Direct Cash Sale to {SITE_CONFIG.name}
+                      </option>
                       <option value="Commission Sale">Commission-Based Sale</option>
                     </>
                   )}
@@ -234,7 +244,7 @@ export default function InquiryModal({ mode, vehicles, onClose }: InquiryModalPr
               {isTestDrive ? 'Your Test Drive Request Is Ready' : 'Your Request Is Ready'}
             </h2>
             <p className="mt-2 text-sm text-slate-600">
-              Send your prefilled message directly to Vee&apos;s Automotive Services on WhatsApp to confirm immediately.
+              Send your prefilled message directly to {SITE_CONFIG.name} on WhatsApp to confirm immediately.
             </p>
             <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:justify-center">
               <a

@@ -16,6 +16,7 @@ import type { Car, VehicleBodyType } from './lib/vehicles';
 
 export default function App() {
   const [vehicles, setVehicles] = useState<Car[]>([]);
+  const [clientName, setClientName] = useState<string>('');
   const [clientWhatsapp, setClientWhatsapp] = useState<string>('');
   const [loading, setLoading] = useState(true);
   const [activeChip, setActiveChip] = useState<InventoryChipFilter>('All');
@@ -39,6 +40,9 @@ export default function App() {
         if (!active) return;
         if (Array.isArray(vehiclesPayload?.vehicles)) {
           setVehicles(vehiclesPayload.vehicles);
+        }
+        if (clientPayload?.client?.name) {
+          setClientName(String(clientPayload.client.name));
         }
         if (clientPayload?.client?.whatsapp) {
           setClientWhatsapp(String(clientPayload.client.whatsapp));
@@ -112,6 +116,17 @@ export default function App() {
       if (activeChip === 'Used' && car.origin !== 'Local') return false;
       if (activeChip === 'Imported' && car.origin !== 'Imported') return false;
       if (activeChip === 'Under $10k' && car.price >= 10000) return false;
+      if (
+        activeChip === 'Japan' ||
+        activeChip === 'UK' ||
+        activeChip === 'Thailand' ||
+        activeChip === 'South Africa'
+      ) {
+        const country = (car.sourceCountry ?? '').toLowerCase();
+        const chipLower = activeChip.toLowerCase();
+        const matchesUk = activeChip === 'UK' && (country === 'uk' || country.includes('united kingdom'));
+        if (!matchesUk && !country.includes(chipLower)) return false;
+      }
 
       if (selectedBodyType && car.type !== selectedBodyType) return false;
 
@@ -152,7 +167,10 @@ export default function App() {
 
   return (
     <div className="min-h-screen bg-white text-slate-900">
-      <Navbar onBookTestDrive={() => setInquiryMode('test-drive')} />
+      <Navbar
+        clientWhatsapp={clientWhatsapp}
+        onBookTestDrive={() => setInquiryMode('test-drive')}
+      />
 
       <main>
         <Hero vehicles={vehicles} onSearch={handleHeroSearch} />
@@ -190,14 +208,21 @@ export default function App() {
       </main>
 
       <Footer
+        clientName={clientName}
+        clientWhatsapp={clientWhatsapp}
         onOpenSellQuote={() => setInquiryMode('sell')}
         onOpenImportRequest={() => setInquiryMode('import')}
       />
 
-      <VehicleModal car={selectedCar} onClose={() => setSelectedCar(null)} />
+      <VehicleModal
+        car={selectedCar}
+        clientWhatsapp={clientWhatsapp}
+        onClose={() => setSelectedCar(null)}
+      />
       <InquiryModal
         mode={inquiryMode}
         vehicles={vehicles}
+        clientWhatsapp={clientWhatsapp}
         onClose={() => setInquiryMode(null)}
       />
     </div>

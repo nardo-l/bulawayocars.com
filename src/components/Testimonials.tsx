@@ -28,7 +28,7 @@ export default function Testimonials({
   clientWhatsapp,
 }: TestimonialsProps) {
   const whatsappHref = buildWhatsAppUrl(
-    "Hello BulawayoCars.com, I'd like to share a review or ask about your vehicles.",
+    "Hi BulawayoCarSales, I'd like to share a review or ask about your vehicles.",
     clientWhatsapp
   );
 
@@ -37,7 +37,7 @@ export default function Testimonials({
       <div className="mx-auto max-w-[1200px] px-4 sm:px-6 lg:px-8">
         <SectionHeader
           title="Trusted by Bulawayo Drivers"
-          subtitle="Verified feedback from customers who buy, sell and import vehicles through Vee's Automotive Services."
+          subtitle="Verified feedback from customers who buy, sell and import vehicles with BulawayoCarSales."
         />
 
         {testimonials.length > 0 ? (

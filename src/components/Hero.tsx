@@ -25,7 +25,7 @@ export default function Hero({ vehicles, onSearch }: HeroProps) {
   const displayImage = current?.image || FALLBACK_HERO_IMAGE;
   const displayAlt = current
     ? `${current.year} ${current.name}`
-    : 'BulawayoCars showroom vehicle showcase';
+    : 'BulawayoCarSales showroom vehicle showcase';
 
   return (
     <section id="home" className="relative bg-white">

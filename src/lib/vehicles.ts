@@ -1,3 +1,5 @@
+import { SITE_CONFIG } from './site-config';
+
 export type VehicleBodyType = 'Sedan' | 'SUV' | 'Hatchback' | 'Pickup' | 'Coupe';
 export type VehicleOrigin = 'Local' | 'Imported';
 
@@ -19,9 +21,11 @@ export interface Car {
   sourceCountry?: string;
 }
 
-export const WHATSAPP_NUMBER = '263713056220';
+export const WHATSAPP_NUMBER = SITE_CONFIG.whatsappNumber;
 
 export function buildWhatsAppUrl(message: string, phoneNumber?: string): string {
-  const cleanNumber = (phoneNumber || WHATSAPP_NUMBER).replace(/[^\d]/g, '') || WHATSAPP_NUMBER;
+  const cleanNumber =
+    (phoneNumber || SITE_CONFIG.whatsappNumber).replace(/[^\d]/g, '') ||
+    SITE_CONFIG.whatsappNumber;
   return `https://wa.me/${cleanNumber}?text=${encodeURIComponent(message)}`;
 }

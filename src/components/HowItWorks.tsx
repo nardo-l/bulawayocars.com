@@ -5,7 +5,7 @@ const STEPS = [
     number: '1',
     title: 'Choose or Request',
     description:
-      'Pick a vehicle from our Bulawayo stock or tell us the exact model you want sourced from the UK, Japan, or South Africa.',
+      'Pick a vehicle from our Bulawayo stock or tell us the exact model you want sourced from Japan, UK, Thailand, or South Africa.',
   },
   {
     number: '2',

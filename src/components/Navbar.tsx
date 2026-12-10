@@ -1,8 +1,10 @@
 import { useEffect, useState } from 'react';
 import { MessageCircle, X } from 'lucide-react';
+import { SITE_CONFIG } from '../lib/site-config';
 import { buildWhatsAppUrl } from '../lib/vehicles';
 
 interface NavbarProps {
+  clientWhatsapp?: string;
   onBookTestDrive: () => void;
 }
 
@@ -15,7 +17,7 @@ const MENU_LINKS = [
   { label: 'Contact', href: '#contact' },
 ];
 
-export default function Navbar({ onBookTestDrive }: NavbarProps) {
+export default function Navbar({ clientWhatsapp, onBookTestDrive }: NavbarProps) {
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
 
@@ -29,7 +31,8 @@ export default function Navbar({ onBookTestDrive }: NavbarProps) {
   }, []);
 
   const whatsappHref = buildWhatsAppUrl(
-    "Hello BulawayoCars.com, I'd like to enquire about booking a test drive or viewing your vehicles."
+    'Hi BulawayoCarSales, I would like to enquire about booking a test drive or viewing your vehicles.',
+    clientWhatsapp
   );
 
   return (
@@ -41,7 +44,6 @@ export default function Navbar({ onBookTestDrive }: NavbarProps) {
       }`}
     >
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-5 sm:px-8">
-        {/* Desktop left: Menu with 2-line hamburger icon */}
         <div className="hidden md:flex md:flex-1 md:items-center">
           <button
             type="button"
@@ -69,15 +71,13 @@ export default function Navbar({ onBookTestDrive }: NavbarProps) {
           </button>
         </div>
 
-        {/* Center wordmark on desktop, left wordmark on mobile */}
         <a
           href="#home"
           className="text-sm font-semibold uppercase tracking-[0.22em] text-white whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/80 rounded md:text-[15px]"
         >
-          BulawayoCars
+          {SITE_CONFIG.wordmark}
         </a>
 
-        {/* Desktop right: white rectangular "Book a Test Drive" button */}
         <div className="hidden md:flex md:flex-1 md:items-center md:justify-end">
           <button
             type="button"
@@ -88,7 +88,6 @@ export default function Navbar({ onBookTestDrive }: NavbarProps) {
           </button>
         </div>
 
-        {/* Mobile right: hamburger icon only */}
         <button
           type="button"
           onClick={() => setMenuOpen((prev) => !prev)}
@@ -115,7 +114,6 @@ export default function Navbar({ onBookTestDrive }: NavbarProps) {
         </button>
       </div>
 
-      {/* Expandable navigation menu for desktop & mobile */}
       {menuOpen && (
         <div
           id="site-nav-drawer"
@@ -135,7 +133,7 @@ export default function Navbar({ onBookTestDrive }: NavbarProps) {
               ))}
             </nav>
 
-            <div className="flex flex-col gap-2.5 pt-2 border-t border-white/15 md:border-t-0 md:pt-0 md:flex-row md:items-center">
+            <div className="flex flex-col gap-2.5 border-t border-white/15 pt-2 md:flex-row md:items-center md:border-t-0 md:pt-0">
               <button
                 type="button"
                 onClick={() => {
@@ -154,7 +152,7 @@ export default function Navbar({ onBookTestDrive }: NavbarProps) {
                 className="inline-flex min-h-[40px] items-center justify-center gap-2 rounded-[4px] border border-white/25 bg-white/10 px-4 py-2 text-xs font-medium text-white transition-colors hover:bg-white/20 whitespace-nowrap"
               >
                 <MessageCircle className="h-3.5 w-3.5" aria-hidden="true" />
-                <span>WhatsApp 0713056220</span>
+                <span>WhatsApp {SITE_CONFIG.phoneDisplay}</span>
               </a>
             </div>
           </div>

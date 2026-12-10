@@ -1,5 +1,6 @@
 import { ArrowRight, Globe2, Search, Tag } from 'lucide-react';
 import { motion } from 'motion/react';
+import { SITE_CONFIG } from '../lib/site-config';
 
 interface CtaCardsProps {
   onBrowseInventory: () => void;
@@ -62,7 +63,7 @@ export default function CtaCards({
                 Want to sell your car?
               </h2>
               <p className="mt-3 max-w-md text-sm leading-relaxed text-slate-600 sm:text-base">
-                Sell outright to Vee&apos;s Automotive Services for fast payment, or list through our trusted commission-based sales service.
+                Sell outright to {SITE_CONFIG.name} for fast payment, or list through our trusted commission-based sales service.
               </p>
             </div>
 
@@ -89,10 +90,10 @@ export default function CtaCards({
           <div className="max-w-2xl">
             <div className="mb-3 inline-flex items-center gap-2 text-sm font-semibold text-[#3B5BFF]">
               <Globe2 className="h-4 w-4" aria-hidden="true" />
-              <span>UK · Japan · South Africa</span>
+              <span>{SITE_CONFIG.importOrigins.join(' · ')}</span>
             </div>
             <h2 className="text-2xl font-extrabold tracking-tight text-slate-900 sm:text-3xl">
-              Want a car imported from the UK, Japan or South Africa?
+              Want a car imported from Japan, UK, Thailand or South Africa?
             </h2>
             <p className="mt-2.5 text-sm leading-relaxed text-slate-600 sm:text-base">
               We source verified vehicles to your budget and specification, manage clearing and transit, and hand over the keys in Bulawayo.

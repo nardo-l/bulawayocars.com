@@ -43,6 +43,7 @@ export default function CarCard({ car, onViewDetails }: CarCardProps) {
             }`}
           >
             {car.origin}
+            {car.origin === 'Imported' && car.sourceCountry ? ` · ${car.sourceCountry}` : ''}
           </span>
           {car.hotDeal && (
             <span className="rounded-lg bg-[#DC2626] px-2.5 py-1 text-xs font-semibold tracking-tight text-white shadow-sm">

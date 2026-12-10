@@ -19,7 +19,7 @@ const REASONS = [
     icon: Globe,
     title: 'Import Specialists',
     description:
-      'Direct sourcing corridors from trusted dealers in the UK, Japan, and SA.',
+      'Direct sourcing corridors from trusted dealers in Japan, UK, Thailand, and South Africa.',
   },
   {
     icon: Headphones,
@@ -34,8 +34,8 @@ export default function WhyUs() {
     <section id="why-us" className="bg-white py-16 sm:py-20">
       <div className="mx-auto max-w-[1200px] px-4 sm:px-6 lg:px-8">
         <SectionHeader
-          title="Why Drivers Choose BulawayoCars.com"
-          subtitle="Backed by Vee's Automotive Services, we take the guesswork out of buying, selling and importing cars in Zimbabwe."
+          title="Why Drivers Choose BulawayoCarSales"
+          subtitle="We take the guesswork out of buying, selling and importing cars in Zimbabwe."
         />
 
         <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">

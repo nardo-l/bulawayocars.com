@@ -4,10 +4,11 @@ import { buildWhatsAppUrl, type Car } from '../lib/vehicles';
 
 interface VehicleModalProps {
   car: Car | null;
+  clientWhatsapp?: string;
   onClose: () => void;
 }
 
-export default function VehicleModal({ car, onClose }: VehicleModalProps) {
+export default function VehicleModal({ car, clientWhatsapp, onClose }: VehicleModalProps) {
   const [imgError, setImgError] = useState(false);
 
   useEffect(() => {
@@ -32,7 +33,8 @@ export default function VehicleModal({ car, onClose }: VehicleModalProps) {
   }).format(car.price);
 
   const whatsappHref = buildWhatsAppUrl(
-    `Hello BulawayoCars.com, I'm interested in the ${car.year} ${car.name} listed at ${formattedPrice}. Is it available for viewing or import?`
+    `Hi BulawayoCarSales, I'm interested in the ${car.year} ${car.name} listed at ${formattedPrice}. Is it available for viewing or import?`,
+    clientWhatsapp
   );
 
   return (
